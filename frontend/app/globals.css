@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#33373F] disabled:bg-line disabled:text-muted;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#C9CED6] bg-white px-5 py-3 text-[15px] font-semibold text-ink transition-colors hover:border-ink disabled:opacity-50;
+  }
+
+  .chip {
+    @apply inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#C9CED6] bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-ink;
+  }
+
+  .field {
+    @apply rounded-xl border border-[#8A919E] bg-white text-base text-ink placeholder:text-muted;
+  }
+
+  .prose-page h2 {
+    @apply mt-10 font-display text-2xl font-semibold;
+  }
+
+  .prose-page p, .prose-page ul {
+    @apply mt-3;
+  }
+
+  .prose-page ul {
+    @apply list-disc space-y-1.5 pl-5;
+  }
+}
+
+/* A difficult word the student can click */
+.term {
+  cursor: help;
+  border-bottom: 2px dotted #B77900;
+}
+
+.term:hover {
+  background: #FDEFC8;
+}
+
+.pitch-room ::selection {
+  background: #FBD978;
+  color: #17191E;
+}
+
+:focus-visible {
+  outline: 2px solid #1D5FD1;
+  outline-offset: 2px;
+}
+
+/* Dragons blink, each in their own time */
+.dragon-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 6.5s infinite;
+}
+
+[data-dragon='marketing'] .dragon-eye { animation-delay: -1.3s; }
+[data-dragon='tech'] .dragon-eye { animation-delay: -2.9s; }
+[data-dragon='operator'] .dragon-eye { animation-delay: -4.1s; }
+[data-dragon='strategist'] .dragon-eye { animation-delay: -0.6s; }
+[data-dragon='d2c'] .dragon-eye { animation-delay: -3.5s; }
+
+@keyframes blink {
+  0%, 97%, 100% { transform: scaleY(1); }
+  98.5% { transform: scaleY(0.08); }
+}
+
+.vote-in {
+  animation: vote-in 0.3s ease-out both;
+}
+
+@keyframes vote-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@page {
+  margin: 18mm;
+}
