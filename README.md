@@ -2,6 +2,8 @@
 
 > Built for **hack-mas 2026** (jsmyn.labs, 30 to 31 December 2026).
 
+**Live demo:** [Open Dragon Tank](https://dragontank-nbza.vercel.app/)
+
 **Pitch your college project to six tough AI Dragons. Find out what is weak, understand every word they say, and leave knowing what to test this week.**
 
 Dragon Tank is a learning tool. The Dragons are AI characters inspired by public business personalities. They are not the real people, who have not taken part in or approved this project, and no real investment is offered.
